@@ -1,18 +1,12 @@
 class Solution {
 public:
     string kthDistinct(vector<string>& arr, int k) {
-        map<string,int>mp;
-        // vector<string> s;
-        for(auto sd : arr) {
-            mp[sd]++;
+        map<string,int> mp;
+        for(string ch : arr) mp[ch]++;
+        for(string ch : arr) {
+            if(mp[ch] == 1) k--;
+            if(k == 0) return ch;
         }
-        for(auto ele : arr ) {
-            if(mp[ele] == 1 ) {
-                k-=1;
-                if(k==0) return ele;
-            }
-        }
-        // if(s.size()<k) return "";
         return "";
-     }
+    }
 };
